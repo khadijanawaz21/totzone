@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --safe-bottom: env(safe-area-inset-bottom);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: theme('colors.cream');
+    color: theme('colors.brown');
+    font-family: theme('fontFamily.sans');
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    font-feature-settings: 'cv11', 'ss01', 'ss02';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Fraunces with optical size — heading sizes get the display optical axis */
+  .font-display {
+    font-optical-sizing: auto;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  }
+
+  ::selection {
+    background-color: theme('colors.amber-light');
+    color: theme('colors.brown');
+  }
+
+  /* Focus ring across the app — terracotta, never browser default */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px theme('colors.cream'), 0 0 0 4px theme('colors.terracotta');
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar on horizontal scroll regions, retain native momentum */
+  .scrollbar-hidden {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Container with brand-appropriate breathing room */
+  .container-warm {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: 78rem;
+  }
+  @media (min-width: 768px) {
+    .container-warm {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-warm {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Eyebrow / label tracking */
+  .eyebrow {
+    font-family: theme('fontFamily.sans');
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: theme('colors.terracotta');
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
