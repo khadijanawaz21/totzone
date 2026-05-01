@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-// Fraunces is a variable font — using axes (opsz, SOFT) means we omit `weight`
-// and rely on the variable wght axis. This unlocks the optical sizing the
+// Fraunces is a variable font. Using axes (opsz, SOFT) means we omit `weight`
+// and rely on the variable wght axis. That gives us the optical sizing the
 // brand calls for at display sizes.
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -22,11 +22,11 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://tot.zone'),
   title: {
-    default: 'tot.zone — In the zone, teach and be taught',
+    default: 'tot.zone. teach a thing, learn a thing.',
     template: '%s · tot.zone',
   },
   description:
-    'The trusted, people-first platform for tutors and students across the South Asian subcontinent. One profile. Two modes. Teach what you know. Learn what you don’t.',
+    "tot.zone is what the Facebook group was always trying to be. Simpler, safer, fairer. Built for the people already swapping tutors over WhatsApp across South Asia.",
   applicationName: 'tot.zone',
   manifest: '/manifest.json',
   icons: {
@@ -44,14 +44,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'tot.zone',
-    title: 'tot.zone — In the zone, teach and be taught',
+    title: 'tot.zone. teach a thing, learn a thing.',
     description:
-      'A platform where anyone in South Asia can teach what they know and learn what they don’t.',
+      "A platform where anyone in South Asia can teach what they know and learn what they don't. Same login, same person.",
   },
   twitter: {
     card: 'summary',
     title: 'tot.zone',
-    description: 'Teach and be taught.',
+    description: "teach a thing. learn a thing. both, on one login.",
   },
   robots: {
     index: true,
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#D85A30',
+  themeColor: '#384959',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',

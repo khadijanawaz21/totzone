@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
+import { Dot } from '@/components/ui/Dot';
 
 const links = [
   { label: 'Teach', href: '#teach' },
   { label: 'Learn', href: '#learn' },
-  { label: 'About', href: '#why' },
+  { label: 'Why', href: '#why' },
   { label: 'How it works', href: '#how' },
 ];
 
@@ -24,7 +25,6 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menu on escape
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -36,20 +36,29 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-cream transition-[border-color,backdrop-filter] duration-300 ${
-        scrolled ? 'border-b border-border/80 backdrop-blur-sm bg-cream/90' : 'border-b border-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-[border-color,backdrop-filter,background-color] duration-300 ${
+        scrolled
+          ? 'bg-paper/80 backdrop-blur-md border-b border-line/40'
+          : 'bg-paper border-b border-transparent'
       }`}
     >
       <div className="container-warm flex items-center justify-between h-[68px] md:h-[76px]">
-        <Logo size="nav" />
+        <div className="flex items-center gap-3">
+          <Logo size="nav" />
+          <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-line/50">
+            <Dot size={6} className="animate-float" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink">
+              live in 11 cities
+            </span>
+          </span>
+        </div>
 
-        {/* Desktop links */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-[14px] font-medium text-brown/80 hover:text-terracotta transition-colors duration-200"
+              className="text-[14px] font-medium text-ink/80 hover:text-ink transition-colors duration-200"
             >
               {link.label}
             </Link>
@@ -62,22 +71,21 @@ export function Nav() {
           </Button>
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center h-11 w-11 -mr-2 rounded-button text-brown"
+            className="md:hidden inline-flex items-center justify-center h-11 w-11 -mr-2 rounded-button text-ink"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            <Menu size={24} strokeWidth={1.75} />
+            <Menu size={24} strokeWidth={2} />
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 z-50 bg-cream md:hidden"
+          className="fixed inset-0 z-50 bg-paper md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
@@ -86,11 +94,11 @@ export function Nav() {
             <Logo size="nav" />
             <button
               type="button"
-              className="inline-flex items-center justify-center h-11 w-11 -mr-2 rounded-button text-brown"
+              className="inline-flex items-center justify-center h-11 w-11 -mr-2 rounded-button text-ink"
               onClick={() => setOpen(false)}
               aria-label="Close menu"
             >
-              <X size={24} strokeWidth={1.75} />
+              <X size={24} strokeWidth={2} />
             </button>
           </div>
           <nav className="container-warm flex flex-col gap-1 mt-4" aria-label="Mobile primary">
@@ -99,7 +107,7 @@ export function Nav() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block py-4 font-display text-[28px] font-medium text-brown border-b border-border"
+                className="block py-4 font-display text-[28px] font-medium text-ink border-b border-line/40"
               >
                 {link.label}
               </Link>

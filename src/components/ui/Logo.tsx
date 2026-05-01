@@ -13,14 +13,14 @@ const sizeClass: Record<NonNullable<LogoProps['size']>, string> = {
 };
 
 export function Logo({ size = 'nav', variant = 'light', asLink = true }: LogoProps) {
-  const textColor = variant === 'dark' ? 'text-cream' : 'text-brown';
+  const textColor = variant === 'dark' ? 'text-paper' : 'text-ink';
 
   const inner = (
     <span
       className={`font-display font-medium leading-none tracking-tight ${sizeClass[size]} ${textColor}`}
       aria-label="tot.zone"
     >
-      tot<span className="text-amber">.</span>zone
+      tot<span className="text-sky">.</span>zone
     </span>
   );
 
@@ -30,7 +30,7 @@ export function Logo({ size = 'nav', variant = 'light', asLink = true }: LogoPro
     <Link
       href="/"
       className="inline-flex items-center"
-      aria-label="tot.zone — home"
+      aria-label="tot.zone, home"
     >
       {inner}
     </Link>

@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="tot.zone">
-  <rect width="512" height="512" rx="96" fill="#FDF8F4"/>
-  <circle cx="256" cy="256" r="180" fill="#EF9F27"/>
+  <rect width="512" height="512" rx="96" fill="#BDDDFC"/>
+  <circle cx="256" cy="256" r="180" fill="#384959"/>
   <text x="256" y="256"
         text-anchor="middle"
         dominant-baseline="central"
         font-family="Fraunces, Georgia, serif"
         font-weight="500"
+        font-style="italic"
         font-size="220"
-        fill="#3D1A08">t.</text>
+        fill="#88BDF2">t.</text>
 </svg>

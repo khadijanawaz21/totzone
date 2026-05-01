@@ -1,14 +1,12 @@
 type DotProps = {
   size?: number;
-  tone?: 'amber' | 'amber-light';
+  tone?: 'sky' | 'ink' | 'slate';
   className?: string;
   ariaHidden?: boolean;
 };
 
-// The amber dot is the meeting point — used as a decorative motif throughout
-// the brand. Kept restrained: section markers, list bullets, dividers.
-export function Dot({ size = 8, tone = 'amber', className = '', ariaHidden = true }: DotProps) {
-  const color = tone === 'amber' ? 'bg-amber' : 'bg-amber-light';
+export function Dot({ size = 8, tone = 'sky', className = '', ariaHidden = true }: DotProps) {
+  const color = tone === 'sky' ? 'bg-sky' : tone === 'ink' ? 'bg-ink' : 'bg-slate';
   return (
     <span
       aria-hidden={ariaHidden}

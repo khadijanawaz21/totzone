@@ -3,9 +3,9 @@ export type Tutor = {
   city: string;
   subject: string;
   style: string;
-  rate: string; // PKR per hour, formatted
+  rate: string;
   blurb: string;
-  tone: 'blush' | 'amber';
+  tone: 'sky' | 'ink' | 'paper';
 };
 
 export const featuredTutors: Tutor[] = [
@@ -16,8 +16,8 @@ export const featuredTutors: Tutor[] = [
     style: 'Patient, exam-focused',
     rate: 'PKR 1,200/hr',
     blurb:
-      'Ten years walking students through CIE past papers. The kind of teacher who explains the same idea three different ways until it sticks.',
-    tone: 'blush',
+      "Ten years on CIE past papers. I'll explain the same idea three different ways until one of them sticks. The third way usually does it.",
+    tone: 'sky',
   },
   {
     name: 'Rahul Verma',
@@ -26,18 +26,18 @@ export const featuredTutors: Tutor[] = [
     style: 'Hands-on, project led',
     rate: 'PKR 1,800/hr',
     blurb:
-      "We won't read slides. We'll build something small in your first lesson — a calculator, a to-do list, your name in the terminal.",
-    tone: 'amber',
+      "Skip the slides. First lesson, we build something tiny together. A calculator. A to-do list. Your name on a webpage. You pick.",
+    tone: 'ink',
   },
   {
     name: 'Saima Iqbal',
     city: 'Karachi',
-    subject: 'MDCAT — Biology',
+    subject: 'MDCAT Biology',
     style: 'Structured, weekly plan',
     rate: 'PKR 2,000/hr',
     blurb:
-      'Former medical student, now full-time tutor. I treat MDCAT like a long campaign: one weak topic at a time, each week.',
-    tone: 'blush',
+      "I treated MDCAT like a long campaign. One weak topic each week. That's how I'll teach you too. No miracles, just a real plan.",
+    tone: 'paper',
   },
 ];
 
@@ -46,7 +46,7 @@ export type Testimonial = {
   city: string;
   role: 'Parent' | 'Student' | 'Tutor';
   body: string;
-  tone: 'blush' | 'amber';
+  tone: 'sky' | 'ink' | 'paper';
 };
 
 export const testimonials: Testimonial[] = [
@@ -55,24 +55,24 @@ export const testimonials: Testimonial[] = [
     city: 'Islamabad',
     role: 'Parent',
     body:
-      'I stopped asking around in Facebook groups. Three sessions in, my daughter actually looks forward to chemistry. That is the part I did not expect.',
-    tone: 'blush',
+      "I stopped asking around in Facebook groups. Three sessions in, my daughter actually looks forward to chemistry. Nobody warned me about that part.",
+    tone: 'sky',
   },
   {
     name: 'Bilal Khan',
     city: 'Karachi',
     role: 'Student',
     body:
-      'I am preparing for MDCAT and learning Spanish on the same week. Same login, same person. It feels normal here in a way it never did anywhere else.',
-    tone: 'amber',
+      "Right now I'm prepping for MDCAT and learning Spanish in the same week. Same login, same person. It just feels normal here.",
+    tone: 'ink',
   },
   {
     name: 'Fariha Mehmood',
     city: 'Lahore',
     role: 'Tutor',
     body:
-      'I have been teaching from my drawing room for eleven years. This is the first time I have a profile that looks like the real me. That matters.',
-    tone: 'blush',
+      "Eleven years teaching from my drawing room. This is the first time my profile online actually looks like me. That matters more than I expected.",
+    tone: 'paper',
   },
 ];
 
@@ -109,17 +109,17 @@ export const learnSteps: Step[] = [
   {
     number: '01',
     title: 'Tell us what you need',
-    body: 'Three or four short questions. Subject, level, language, budget. That is the whole start.',
+    body: "Four short questions. Subject, level, language, budget. That's the whole start.",
   },
   {
     number: '02',
     title: 'Meet a few tutors',
-    body: 'Watch their intro videos. Read how they teach. Pick the one who feels like a fit, not just a credential.',
+    body: 'Watch their intro videos. Read how they teach. Pick the one who actually feels like a fit.',
   },
   {
     number: '03',
     title: 'Book and learn',
-    body: 'Pay upfront. Meet in our session room. Money is held safely until your session is done.',
+    body: "Pay upfront. Meet in the session room. We hold the money until your session is done.",
   },
 ];
 
@@ -127,16 +127,16 @@ export const teachSteps: Step[] = [
   {
     number: '01',
     title: 'Set up your profile',
-    body: 'A short intro video, the subjects you teach, your rate. We verify your ID. That is it.',
+    body: "A short intro video, the subjects you teach, the rate you set. We verify your ID. That's it.",
   },
   {
     number: '02',
     title: 'Get found',
-    body: 'Students browse and book directly. No bidding. No chasing leads. The right ones come to you.',
+    body: 'Students browse and book directly. No bidding. No chasing leads. The right ones find you.',
   },
   {
     number: '03',
     title: 'Teach and get paid',
-    body: 'Run sessions in our session room. Payment is released when the session ends. Simple.',
+    body: "Teach in the session room. Get paid the moment the session ends. Same loop, every time.",
   },
 ];

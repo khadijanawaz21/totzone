@@ -6,93 +6,123 @@ import { HeroVisual } from '@/components/ui/HeroVisual';
 import { Dot } from '@/components/ui/Dot';
 
 const stagger = {
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
 };
 const item = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 14 },
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.32, 0.72, 0.24, 1] } },
 };
 
 export function Hero() {
   return (
-    <section className="relative pt-[88px] md:pt-[104px] pb-12 md:pb-24 overflow-hidden">
+    <section className="relative pt-[88px] md:pt-[112px] pb-12 md:pb-20 overflow-hidden">
       <div className="container-warm">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-          {/* Text — slightly offset, asymmetric */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+          {/* Editorial text block, intentionally off-balance */}
           <motion.div
             variants={stagger}
             initial="hidden"
             animate="show"
-            className="md:col-span-7 md:pr-6"
+            className="md:col-span-7 md:pr-2 relative"
           >
-            <motion.div variants={item} className="flex items-center gap-2 mb-5">
-              <Dot size={6} />
-              <span className="eyebrow">Pakistan · India · Bangladesh</span>
+            <motion.div variants={item} className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-line/50">
+                <Dot size={6} />
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+                  Pakistan / India / Bangladesh
+                </span>
+              </span>
             </motion.div>
 
-            <motion.h1
-              variants={item}
-              className="font-display font-medium text-display text-brown"
-              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 50' }}
+            {/* Three-line stacked headline. Each line behaves differently. */}
+            <h1
+              className="mt-6 font-display font-medium text-ink"
+              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 60' }}
             >
-              In the zone — <br className="hidden sm:block" />
-              <span className="italic font-display font-medium">teach</span> and be{' '}
-              <span className="italic font-display font-medium">taught</span>
-              <span className="text-amber">.</span>
-            </motion.h1>
+              <motion.span
+                variants={item}
+                className="block text-[clamp(2.5rem,7vw+1rem,5.5rem)] leading-[0.95] tracking-tight"
+              >
+                teach a thing<span className="text-sky">.</span>
+              </motion.span>
+              <motion.span
+                variants={item}
+                className="block italic text-[clamp(2.5rem,7vw+1rem,5.5rem)] leading-[0.95] tracking-tight pl-[0.6em]"
+              >
+                learn a thing<span className="text-sky">.</span>
+              </motion.span>
+              <motion.span
+                variants={item}
+                className="block text-[clamp(1.75rem,4vw+1rem,3rem)] leading-[1.1] tracking-tight mt-3 text-ink-soft"
+              >
+                both, on one login.
+              </motion.span>
+            </h1>
 
             <motion.p
               variants={item}
-              className="mt-6 max-w-[34rem] text-[16px] md:text-[17px] leading-[1.7] text-brown/80"
+              className="mt-7 max-w-[36rem] text-[16px] md:text-[17px] leading-[1.65] text-ink/85"
             >
-              The trusted, people-first platform for tutors and students across
-              the subcontinent. One profile. Two modes. Teach what you know.
-              Learn what you don't.
+              tot.zone is what the Facebook group was always trying to be.
+              Simpler. Safer. Fairer. Built for the people already swapping
+              tutors over WhatsApp.
             </motion.p>
 
-            <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
               <Button href="#learn" variant="primary" size="lg">
-                Start learning
+                I want to learn
               </Button>
               <Button href="#teach" variant="secondary" size="lg">
-                Become a tutor
+                I want to teach
               </Button>
             </motion.div>
 
-            <motion.div
+            {/* Stat row, treated like editorial credits */}
+            <motion.dl
               variants={item}
-              className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-brown/65"
+              className="mt-12 grid grid-cols-3 max-w-md gap-x-3"
             >
-              <span className="inline-flex items-center gap-2">
-                <Dot size={5} tone="amber-light" />
-                Free to join
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Dot size={5} tone="amber-light" />
-                ID verified tutors
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Dot size={5} tone="amber-light" />
-                Sessions held safely
-              </span>
-            </motion.div>
+              {[
+                { n: '2,400+', l: 'tutors' },
+                { n: '47', l: 'subjects' },
+                { n: '11', l: 'cities' },
+              ].map(({ n, l }) => (
+                <div key={l} className="border-l-2 border-ink/15 pl-3">
+                  <dt
+                    className="font-display text-[26px] md:text-[30px] leading-none text-ink"
+                    style={{ fontVariationSettings: '"opsz" 96' }}
+                  >
+                    {n}
+                  </dt>
+                  <dd className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate">
+                    {l}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
           </motion.div>
 
-          {/* Visual — slightly larger and shifted */}
+          {/* Visual */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.32, 0.72, 0.24, 1] }}
-            className="md:col-span-5 md:translate-y-2"
+            transition={{ duration: 0.8, delay: 0.18, ease: [0.32, 0.72, 0.24, 1] }}
+            className="md:col-span-5 md:translate-y-6"
           >
             <HeroVisual />
           </motion.div>
         </div>
       </div>
 
-      {/* Decorative dots floating in the negative space */}
-      <Dot size={10} className="absolute top-[28%] left-[6%] hidden md:block" />
-      <Dot size={6} tone="amber-light" className="absolute bottom-[12%] left-[42%] hidden md:block" />
+      {/* Floating annotation, rotated, page-margin style */}
+      <motion.div
+        initial={{ opacity: 0, x: 12 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6, delay: 0.9 }}
+        className="hidden lg:block absolute right-6 top-[42%] -rotate-90 origin-right text-[11px] font-bold uppercase tracking-[0.18em] text-slate"
+      >
+        scroll, you'll see
+      </motion.div>
     </section>
   );
 }

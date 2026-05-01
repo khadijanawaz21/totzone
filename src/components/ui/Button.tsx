@@ -2,27 +2,29 @@ import Link from 'next/link';
 import { forwardRef } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'sky';
 type Size = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-button font-sans font-semibold tracking-tight transition-colors duration-200 ease-warm select-none disabled:opacity-50 disabled:pointer-events-none';
+  'inline-flex items-center justify-center gap-2 rounded-button font-sans font-semibold tracking-tight transition-[background-color,color,transform,border-color] duration-200 ease-warm select-none disabled:opacity-50 disabled:pointer-events-none';
 
 const variants: Record<Variant, string> = {
-  // Amber CTA — the single most important action
+  // Solid ink, confident and dark
   primary:
-    'bg-amber text-brown hover:bg-[#e29420] active:bg-[#d18a1d] focus-visible:bg-[#e29420]',
-  // Terracotta outlined — secondary
+    'bg-ink text-paper hover:bg-[#2d3c4a] active:bg-[#243140] active:translate-y-[1px]',
+  // Sky, bright accent
+  sky:
+    'bg-sky text-ink hover:bg-[#75b1ee] active:bg-[#5fa3e8] active:translate-y-[1px]',
+  // Slate outline
   secondary:
-    'bg-transparent border-[1.5px] border-terracotta text-terracotta hover:bg-terracotta hover:text-cream active:bg-terracotta-deep active:border-terracotta-deep',
-  // Ghost — tertiary
-  ghost: 'bg-transparent text-brown hover:bg-blush/40 active:bg-blush/60',
+    'bg-transparent border-[1.5px] border-ink text-ink hover:bg-ink hover:text-paper active:bg-ink/95 active:translate-y-[1px]',
+  ghost: 'bg-transparent text-ink hover:bg-paper-deep active:bg-paper-deep/80',
 };
 
 const sizes: Record<Size, string> = {
   sm: 'text-[12px] px-4 py-2 min-h-[40px]',
-  md: 'text-[13px] px-[22px] py-[10px] min-h-[44px]',
-  lg: 'text-[14px] px-7 py-3 min-h-[52px]',
+  md: 'text-[13px] px-6 py-3 min-h-[44px]',
+  lg: 'text-[14px] px-8 py-3.5 min-h-[52px]',
 };
 
 type CommonProps = {

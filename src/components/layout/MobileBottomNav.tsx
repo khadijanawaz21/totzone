@@ -14,7 +14,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Bottom navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream border-t border-border"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t border-line/40"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <ul className="flex items-stretch justify-around">
@@ -22,12 +22,12 @@ export function MobileBottomNav() {
           <li key={label} className="flex-1">
             <Link
               href={href}
-              className={`flex flex-col items-center justify-center gap-1 py-2.5 min-h-[56px] text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors duration-200 ${
-                active ? 'text-terracotta' : 'text-brown/60 hover:text-terracotta'
+              className={`flex flex-col items-center justify-center gap-1 py-2.5 min-h-[56px] text-[10px] font-bold uppercase tracking-[0.08em] transition-colors duration-200 ${
+                active ? 'text-ink' : 'text-slate hover:text-ink'
               }`}
               aria-current={active ? 'page' : undefined}
             >
-              <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+              <Icon size={22} strokeWidth={2} aria-hidden="true" />
               <span>{label}</span>
             </Link>
           </li>

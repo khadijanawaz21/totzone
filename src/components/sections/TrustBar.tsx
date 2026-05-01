@@ -1,48 +1,42 @@
 import { Dot } from '@/components/ui/Dot';
 
 const items = [
-  'ID verified tutors',
-  'Sessions recorded for safety',
-  'Taught in your language',
-  'Refunds when something goes wrong',
+  'free to join',
+  'every tutor ID-verified',
+  'sessions held in our room',
+  'taught in Urdu, Hindi, Bangla, English',
+  'pay only when it goes well',
+  'refunds if it doesn\'t',
 ];
 
 export function TrustBar() {
+  // Repeated three times so the loop stays continuous on wide screens
+  const loop = [...items, ...items, ...items];
+
   return (
     <section
       id="trust"
-      className="relative border-y border-border py-3 md:py-5 overflow-hidden"
-      aria-label="Why families trust tot.zone"
+      className="relative bg-ink text-paper py-10 md:py-14 overflow-hidden"
+      aria-label="What you can count on"
     >
-      {/* Mobile: ticker. Doubled to make the loop seamless. */}
-      <div className="md:hidden flex animate-ticker whitespace-nowrap min-w-max" aria-hidden="true">
-        {[...items, ...items].map((item, i) => (
+      <div className="grain absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div className="flex animate-marquee whitespace-nowrap min-w-max" aria-hidden="true">
+        {loop.map((item, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-3 px-5 text-[13px] text-terracotta font-medium"
+            className="inline-flex items-center gap-5 pr-10 font-display italic text-[clamp(2rem,5vw,3.5rem)] font-medium leading-none"
+            style={{ fontVariationSettings: '"opsz" 144' }}
           >
-            <Dot size={5} />
+            <Dot size={14} />
             {item}
           </span>
         ))}
       </div>
-      {/* Screen-reader friendly version */}
       <ul className="sr-only">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
-
-      {/* Desktop: static centered row */}
-      <div className="hidden md:flex container-warm items-center justify-center flex-wrap gap-x-8 gap-y-2 text-[13px] text-terracotta font-medium">
-        {items.map((item, i) => (
-          <span key={item} className="inline-flex items-center gap-2.5">
-            <Dot size={5} />
-            {item}
-            {i < items.length - 1 && <span aria-hidden="true" className="ml-6 text-terracotta/30">/</span>}
-          </span>
-        ))}
-      </div>
     </section>
   );
 }

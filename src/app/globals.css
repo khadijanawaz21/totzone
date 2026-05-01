@@ -14,37 +14,33 @@
   }
 
   body {
-    background-color: theme('colors.cream');
-    color: theme('colors.brown');
+    background-color: theme('colors.paper');
+    color: theme('colors.ink');
     font-family: theme('fontFamily.sans');
     font-size: 0.9375rem;
     line-height: 1.7;
-    font-feature-settings: 'cv11', 'ss01', 'ss02';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Fraunces with optical size — heading sizes get the display optical axis */
   .font-display {
     font-optical-sizing: auto;
-    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
   }
 
   ::selection {
-    background-color: theme('colors.amber-light');
-    color: theme('colors.brown');
+    background-color: theme('colors.sky');
+    color: theme('colors.ink');
   }
 
-  /* Focus ring across the app — terracotta, never browser default */
   :focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px theme('colors.cream'), 0 0 0 4px theme('colors.terracotta');
+    box-shadow: 0 0 0 2px theme('colors.paper'), 0 0 0 4px theme('colors.ink');
     border-radius: 6px;
   }
 }
 
 @layer utilities {
-  /* Hide scrollbar on horizontal scroll regions, retain native momentum */
   .scrollbar-hidden {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -53,7 +49,6 @@
     display: none;
   }
 
-  /* Container with brand-appropriate breathing room */
   .container-warm {
     width: 100%;
     margin-inline: auto;
@@ -71,17 +66,30 @@
     }
   }
 
-  /* Eyebrow / label tracking */
   .eyebrow {
     font-family: theme('fontFamily.sans');
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: theme('colors.terracotta');
+    color: theme('colors.ink');
   }
 
-  /* Respect reduced motion */
+  /* A subtle dotted texture used in dark sections, builds depth without shadows */
+  .grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 6px 6px;
+  }
+
+  /* Hand-scribbled underline used to emphasize words in headlines */
+  .scribble {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 1, 80 13, 120 7 S 200 1, 238 9' stroke='%2388BDF2' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 95%;
+    background-size: 100% 0.5em;
+    padding-bottom: 0.1em;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
