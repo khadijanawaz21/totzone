@@ -33,6 +33,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# source / reference material kept locally
+brandguidelines.pdf
+tot-zone-claude-code-prompt.md
+
 # pwa generated
 public/sw.js
 public/sw.js.map
